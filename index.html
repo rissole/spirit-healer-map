@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirit Healer Map for WoW Forever</title>
+<meta name="description" content="Where you end up when you release or unstick in WoW Forever: spirit healer zones, nearest-graveyard zones and death skips on one map.">
+<meta name="theme-color" content="#0d1e2d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="data/regions.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of Azeroth with spirit healer zones"></div>
+
+<aside id="panel">
+  <header>
+    <h1>Spirit Healer Map</h1>
+    <button id="fold" type="button" aria-expanded="true" aria-controls="controls">Hide</button>
+  </header>
+  <div id="controls">
+    <div class="seg" role="radiogroup" aria-label="Overlay" id="modes">
+      <label><input type="radio" name="mode" value="release" checked><span>Spirit healer</span></label>
+      <label><input type="radio" name="mode" value="unstuck"><span>Unstuck</span></label>
+      <label><input type="radio" name="mode" value="skip"><span>Death skips</span></label>
+    </div>
+    <p id="about"></p>
+    <div class="seg two" role="radiogroup" aria-label="Faction" id="factions">
+      <label><input type="radio" name="faction" value="A" checked><span>Alliance</span></label>
+      <label><input type="radio" name="faction" value="H"><span>Horde</span></label>
+    </div>
+    <div class="row">
+      <select id="goto" aria-label="Go to zone"><option value="">Go to zone…</option></select>
+      <label class="check"><input type="checkbox" id="borders" checked> Zone borders</label>
+    </div>
+  </div>
+  <section id="info" aria-live="polite"></section>
+  <footer>
+    <details>
+      <summary>Data and accuracy</summary>
+      <p>Zone borders and terrain come from the WoW Forever client, build 1.60.1.71619. Healer locations come from <a href="https://www.curseforge.com/wow/addons/spiritspawn">SpiritSpawn</a>. Which graveyard serves which zone comes from the Classic tables in <a href="https://github.com/cmangos/classic-db">cMaNGOS</a>.</p>
+      <p>Blizzard decides releases on its servers and may have changed them for Forever. Healers that are not in the Classic tables are assumed to serve the zone they stand in, for both factions.</p>
+      <p>The unstuck rule (nearest graveyard, either faction) is reported by players, not confirmed by Blizzard. Some players report that Forever has no unstuck service.</p>
+      <p>Caves, cities under a roof and instances can follow their own rules. Distances are straight lines.</p>
+    </details>
+    <p><a href="https://github.com/rissole/spirit-healer-map">Source</a> · Map art © Blizzard Entertainment. Fan project, not affiliated.</p>
+  </footer>
+</aside>
+<noscript>This map needs JavaScript.</noscript>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
