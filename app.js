@@ -199,6 +199,22 @@
     dd.append(dot, siteName(i));
     dl.append(dd, el("dd", `${Math.round(yards(i, d.x, d.y)).toLocaleString("en")} yd`, "yd"));
   };
+  // In-game coordinates, with a button that copies a TomTom waypoint for them.
+  const coords = (d, button) => {
+    const row = el("div", "", "coords");
+    row.append(el("strong", d.at || "No in-game coordinates here"));
+    if (d.at && button) {
+      const b = el("button", "Copy /way");
+      b.type = "button";
+      b.title = "Copy a TomTom waypoint command";
+      b.onclick = async () => {
+        const cmd = `/way #${d.zone.ui} ${d.at.replace(",", "")}`;
+        try { await navigator.clipboard.writeText(cmd); b.textContent = "Copied"; } catch { b.textContent = cmd; }
+      };
+      row.append(b);
+    }
+    return row;
+  };
   const showInfo = (d) => {
     const box = $("info");
     if (!d && state.focus !== null) {
@@ -207,7 +223,8 @@
       clear.type = "button";
       clear.onclick = () => setFocus(null);
       const what = { release: "Die anywhere in the bright area to release here.", unstuck: "This is the closest graveyard to everywhere in the bright area.", skip: "Die in the bright area to land here instead of at a closer healer." }[state.mode];
-      box.replaceChildren(el("h2", siteName(f)), el("p", any ? what : "Nothing leads here with these settings."), clear);
+      const spot = describe(...sites[f].p);
+      box.replaceChildren(el("h2", siteName(f)), ...(spot ? [coords(spot, true)] : []), el("p", any ? what : "Nothing leads here with these settings."), clear);
       return;
     }
     if (!d) {
@@ -215,11 +232,10 @@
       return;
     }
     const h = el("h2", d.zone.n);
-    if (d.at) h.append(el("small", d.at));
     const dl = el("dl");
     line(dl, "Release", d.release, d);
     line(dl, "Unstuck", d.closest, d, "unconfirmed");
-    box.replaceChildren(h, dl);
+    box.replaceChildren(h, coords(d, !!state.probe), dl);
     if (d.release !== null && d.closest !== null && sites[d.release].h && d.release !== d.closest) {
       const extra = Math.round(yards(d.release, d.x, d.y) - yards(d.closest, d.x, d.y));
       box.append(el("p", `Death skip: you land ${extra.toLocaleString("en")} yd farther away than the closest healer.`, "skip"));
@@ -239,7 +255,8 @@
     const to = (i, style) => i !== null && L.polyline([[d.y, d.x], [sites[i].p[1], sites[i].p[0]]], { color: "#fff", weight: 2.5, interactive: false, ...style }).addTo(trail);
     if (d.closest !== d.release) to(d.closest, { dashArray: "3 7", opacity: 0.8 });
     to(d.release, {});
-    L.circleMarker([d.y, d.x], { radius: 5, color: "#fff", weight: 2, fillColor: "#d92b3a", fillOpacity: 1, interactive: false }).addTo(trail);
+    L.circleMarker([d.y, d.x], { radius: 5, color: "#fff", weight: 2, fillColor: "#d92b3a", fillOpacity: 1, interactive: false }).addTo(trail)
+      .bindTooltip(d.at ? `${d.zone.n} ${d.at}` : d.zone.n, { permanent: true, className: "tip", direction: "bottom", offset: [0, 6] });
   };
 
   // --- controls -----------------------------------------------------------

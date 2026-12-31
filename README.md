@@ -8,7 +8,7 @@ An interactive map for WoW Forever that shows where you end up when you die.
 - **Unstuck:** the closest graveyard for either faction.
 - **Death skips:** every spot where releasing sends you to a healer that is not the closest one.
 
-Click a spot to see where you would land and how far away it is. Click a healer to see everywhere that sends you there. The address bar always holds a link to the current view.
+Click a spot to see its in-game coordinates, where you would land and how far away it is. **Copy /way** copies a TomTom waypoint for it. Click a healer to see everywhere that sends you there. The address bar always holds a link to the current view.
 
 ## How a release is decided
 

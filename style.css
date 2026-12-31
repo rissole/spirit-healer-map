@@ -42,7 +42,9 @@ button:hover, select:hover { border-color: #4b6c88; }
 
 #info { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); min-height: 118px; }
 #info h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
-#info h2 small { font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.coords { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; margin-bottom: 8px; }
+.coords strong { font-size: 19px; font-variant-numeric: tabular-nums; color: var(--accent); }
+#info .coords button { margin: 0; }
 #info dl { display: grid; grid-template-columns: 72px 1fr auto; gap: 4px 8px; margin: 0; font-size: 13px; }
 #info dt { color: var(--dim); }
 #info dt small { display: block; font-size: 11px; }
